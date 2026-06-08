@@ -3,140 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Special Surprise For Asmita ❤️</title>
+<title>A Special Surprise ❤️</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+    font-family:'Poppins',sans-serif;
 }
 
 body{
-    height:100vh;
-    overflow:hidden;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+    linear-gradient(
+        rgba(20,20,40,.75),
+        rgba(40,0,40,.75)
+    ),
+    url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1920");
+    background-size:cover;
+    background-position:center;
     display:flex;
     justify-content:center;
     align-items:center;
-    background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
-    transition:1s;
-}
-
-.container{
-    text-align:center;
-    z-index:10;
     padding:20px;
 }
 
-.heart{
-    position:relative;
-    width:160px;
-    height:160px;
-    background:#ff3366;
-    margin:auto;
-    transform:rotate(-45deg);
-    animation:beat 1.3s infinite;
-    box-shadow:0 0 35px #ff3366;
+.container{
+    width:100%;
+    max-width:1000px;
+    text-align:center;
 }
 
-.heart:before,
-.heart:after{
-    content:"";
-    position:absolute;
-    width:160px;
-    height:160px;
-    background:#ff3366;
-    border-radius:50%;
+.hero{
+    color:white;
+    animation:fadeIn 1.2s ease;
 }
 
-.heart:before{
-    top:-80px;
-    left:0;
+.hero h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,255,255,.8);
 }
 
-.heart:after{
-    left:80px;
-    top:0;
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:35px;
+    opacity:.9;
 }
 
-@keyframes beat{
-    0%,100%{
-        transform:rotate(-45deg) scale(1);
-    }
-    50%{
-        transform:rotate(-45deg) scale(1.15);
-    }
-}
-
-button{
-    margin-top:90px;
-    padding:16px 35px;
+.btn{
     border:none;
+    padding:16px 40px;
     border-radius:50px;
+    cursor:pointer;
+    font-size:1.1rem;
+    font-weight:600;
     background:#ff4d6d;
     color:white;
-    font-size:1.1rem;
-    font-weight:bold;
-    cursor:pointer;
-    box-shadow:0 0 20px #ff4d6d;
+    box-shadow:0 0 25px rgba(255,77,109,.8);
     transition:.3s;
 }
 
-button:hover{
-    transform:scale(1.08);
+.btn:hover{
+    transform:translateY(-3px) scale(1.05);
 }
 
 #content{
     display:none;
-    margin-top:30px;
+    animation:fadeIn 1.5s ease;
+}
+
+.card{
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:25px;
+    padding:30px;
+    color:white;
 }
 
 .title{
-    color:white;
     font-size:3rem;
-    margin-bottom:20px;
+    margin-bottom:25px;
     text-shadow:
-    0 0 10px #ff4d6d,
-    0 0 20px #ff4d6d,
-    0 0 40px #ff4d6d;
+    0 0 10px white,
+    0 0 25px #ff80ab,
+    0 0 45px #ff4d6d;
+}
+
+.photo{
+    width:260px;
+    height:320px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:
+    0 0 25px rgba(255,255,255,.4),
+    0 0 50px rgba(255,77,109,.4);
+    margin-bottom:25px;
+    transition:.4s;
+}
+
+.photo:hover{
+    transform:scale(1.04);
+}
+
+.quote{
+    font-size:1.3rem;
+    margin-bottom:20px;
+    color:#ffd6e0;
 }
 
 #shayari{
-    color:#fff;
-    max-width:800px;
-    margin:auto;
-    line-height:1.8;
-    font-size:1.3rem;
     white-space:pre-line;
+    line-height:1.9;
+    font-size:1.15rem;
+    min-height:280px;
 }
 
-.signature{
-    margin-top:30px;
-    color:#ffd1dc;
-    font-size:1.2rem;
+.footer{
+    margin-top:25px;
+    color:#ffd6e0;
+    font-size:1.1rem;
 }
 
-.float-heart{
+.heart{
     position:fixed;
-    color:#ff4d6d;
+    font-size:24px;
     pointer-events:none;
-    animation:floatUp linear forwards;
+    animation:fall linear forwards;
 }
 
-@keyframes floatUp{
+@keyframes fall{
     from{
-        transform:translateY(100vh);
-        opacity:0;
-    }
-    20%{
+        transform:translateY(-100px);
         opacity:1;
     }
     to{
-        transform:translateY(-120vh);
+        transform:translateY(110vh);
         opacity:0;
     }
 }
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+
+.hero h1,
+.title{
+    font-size:2rem;
+}
+
+.photo{
+    width:220px;
+    height:280px;
+}
+
+#shayari{
+    font-size:1rem;
+}
+}
+
 </style>
 </head>
 
@@ -144,22 +182,45 @@ button:hover{
 
 <div class="container">
 
-    <div class="heart"></div>
+    <div class="hero" id="hero">
 
-    <button id="btn">
-        💌 A Small Surprise For Asmita
-    </button>
+        <h1>❤️ A Small Surprise For Asmita ❤️</h1>
+
+        <p>
+            Sometimes a few lines of code can say
+            what words cannot... ✨
+        </p>
+
+        <button class="btn" onclick="startSurprise()">
+            💌 Open Surprise
+        </button>
+
+    </div>
 
     <div id="content">
 
-        <div class="title">
-            ✨ Asmita & Himanshu ✨
-        </div>
+        <div class="card">
 
-        <div id="shayari"></div>
+            <div class="title">
+                ✨ Asmita & Himanshu ✨
+            </div>
 
-        <div class="signature">
-            ❤️ Made Especially For You ❤️
+            <img
+                src="asmita.jpg"
+                alt="Asmita"
+                class="photo"
+            >
+
+            <div class="quote">
+                “Some people become special without even trying...” ❤️
+            </div>
+
+            <div id="shayari"></div>
+
+            <div class="footer">
+                🌹 Made with Code, Creativity & A Genuine Smile 🌹
+            </div>
+
         </div>
 
     </div>
@@ -168,69 +229,96 @@ button:hover{
 
 <script>
 
-// Floating hearts background
-function floatingHeart(){
-    const h=document.createElement("div");
+function startSurprise(){
 
-    h.className="float-heart";
-    h.innerHTML="❤️";
-
-    h.style.left=Math.random()*window.innerWidth+"px";
-    h.style.fontSize=(Math.random()*25+15)+"px";
-    h.style.animationDuration=(Math.random()*5+5)+"s";
-
-    document.body.appendChild(h);
-
-    setTimeout(()=>{
-        h.remove();
-    },10000);
-}
-
-setInterval(floatingHeart,500);
-
-document.getElementById("btn").onclick=function(){
-
-    document.body.style.background=
-    "linear-gradient(135deg,#4c1d95,#7e22ce,#ec4899)";
-
-    document.getElementById("btn").style.display="none";
+    document.getElementById("hero").style.display="none";
     document.getElementById("content").style.display="block";
 
-    const text = `
+    startHearts();
+    typeShayari();
+}
 
-कुछ रिश्ते किस्मत से बनते हैं,
-कुछ लोग दिल में बस जाते हैं।
+function startHearts(){
 
-तुम्हारी मुस्कान की वजह बन सकूं,
-बस यही ख्वाहिश हर दिन साथ निभाती है।
+    setInterval(()=>{
 
-हर लाइन कोड की लिखी जा सकती है,
-हर प्रोग्राम बनाया जा सकता है,
+        const heart=document.createElement("div");
 
-लेकिन तुम्हारे जैसी खूबसूरत इंसान की
-कोई कॉपी कभी नहीं बनाई जा सकती। ❤️
+        heart.className="heart";
+        heart.innerHTML="❤️";
 
-ना चाँद की चाहत,
-ना सितारों की फरमाइश है,
+        heart.style.left=
+        Math.random()*window.innerWidth+"px";
 
-बस हर पल तुम्हारी मुस्कान बनी रहे,
-यही इस दिल की ख्वाहिश है। ✨
+        heart.style.animationDuration=
+        (Math.random()*4+4)+"s";
 
-— Himanshu ❤️
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },8000);
+
+    },250);
+}
+
+function typeShayari(){
+
+const text = `
+
+कभी सोचा नहीं था कि
+कुछ नाम इतने खास लगने लगेंगे,
+
+कि उन्हें पढ़ते ही
+चेहरे पर मुस्कान आ जाएगी।
+
+इस दुनिया में लाखों चेहरे हैं,
+पर कुछ लोग अलग ही जगह बना लेते हैं।
+
+तुम भी उन्हीं में से एक हो...
+
+न इसलिए कि तुम सबसे अलग हो,
+बल्कि इसलिए कि
+तुम जैसी कोई और नहीं है। ❤️
+
+अगर खुशी का कोई चेहरा होता,
+तो शायद वो तुम्हारी मुस्कान जैसा होता।
+
+और अगर किसी खूबसूरत एहसास को
+एक नाम देना होता,
+
+तो मैं उसे "Asmita" कहता। ✨
+
+हर दिन कुछ नया सिखाता है,
+लेकिन एक बात हमेशा सच रहती है —
+
+कुछ लोग बस खास होते हैं।
+
+और तुम...
+उन खास लोगों में सबसे खास हो। ❤️
+
+— Himanshu 🌹
 `;
 
-    let i=0;
+let i = 0;
 
-    function typeWriter(){
-        if(i<text.length){
-            document.getElementById("shayari").innerHTML += text.charAt(i);
-            i++;
-            setTimeout(typeWriter,35);
-        }
+function typing(){
+
+    if(i < text.length){
+
+        document.getElementById("shayari")
+        .innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typing,30);
     }
+}
 
-    typeWriter();
-};
+typing();
+
+}
+
 </script>
 
 </body>
