@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise For Asmita ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+    transition:1s;
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+    padding:20px;
+}
+
+.heart{
+    position:relative;
+    width:160px;
+    height:160px;
+    background:#ff3366;
+    margin:auto;
+    transform:rotate(-45deg);
+    animation:beat 1.3s infinite;
+    box-shadow:0 0 35px #ff3366;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    position:absolute;
+    width:160px;
+    height:160px;
+    background:#ff3366;
+    border-radius:50%;
+}
+
+.heart:before{
+    top:-80px;
+    left:0;
+}
+
+.heart:after{
+    left:80px;
+    top:0;
+}
+
+@keyframes beat{
+    0%,100%{
+        transform:rotate(-45deg) scale(1);
+    }
+    50%{
+        transform:rotate(-45deg) scale(1.15);
+    }
+}
+
+button{
+    margin-top:90px;
+    padding:16px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d6d;
+    color:white;
+    font-size:1.1rem;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff4d6d;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#content{
+    display:none;
+    margin-top:30px;
+}
+
+.title{
+    color:white;
+    font-size:3rem;
+    margin-bottom:20px;
+    text-shadow:
+    0 0 10px #ff4d6d,
+    0 0 20px #ff4d6d,
+    0 0 40px #ff4d6d;
+}
+
+#shayari{
+    color:#fff;
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+    font-size:1.3rem;
+    white-space:pre-line;
+}
+
+.signature{
+    margin-top:30px;
+    color:#ffd1dc;
+    font-size:1.2rem;
+}
+
+.float-heart{
+    position:fixed;
+    color:#ff4d6d;
+    pointer-events:none;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart"></div>
+
+    <button id="btn">
+        💌 A Small Surprise For Asmita
+    </button>
+
+    <div id="content">
+
+        <div class="title">
+            ✨ Asmita & Himanshu ✨
+        </div>
+
+        <div id="shayari"></div>
+
+        <div class="signature">
+            ❤️ Made Especially For You ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Floating hearts background
+function floatingHeart(){
+    const h=document.createElement("div");
+
+    h.className="float-heart";
+    h.innerHTML="❤️";
+
+    h.style.left=Math.random()*window.innerWidth+"px";
+    h.style.fontSize=(Math.random()*25+15)+"px";
+    h.style.animationDuration=(Math.random()*5+5)+"s";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>{
+        h.remove();
+    },10000);
+}
+
+setInterval(floatingHeart,500);
+
+document.getElementById("btn").onclick=function(){
+
+    document.body.style.background=
+    "linear-gradient(135deg,#4c1d95,#7e22ce,#ec4899)";
+
+    document.getElementById("btn").style.display="none";
+    document.getElementById("content").style.display="block";
+
+    const text = `
+
+कुछ रिश्ते किस्मत से बनते हैं,
+कुछ लोग दिल में बस जाते हैं।
+
+तुम्हारी मुस्कान की वजह बन सकूं,
+बस यही ख्वाहिश हर दिन साथ निभाती है।
+
+हर लाइन कोड की लिखी जा सकती है,
+हर प्रोग्राम बनाया जा सकता है,
+
+लेकिन तुम्हारे जैसी खूबसूरत इंसान की
+कोई कॉपी कभी नहीं बनाई जा सकती। ❤️
+
+ना चाँद की चाहत,
+ना सितारों की फरमाइश है,
+
+बस हर पल तुम्हारी मुस्कान बनी रहे,
+यही इस दिल की ख्वाहिश है। ✨
+
+— Himanshu ❤️
+`;
+
+    let i=0;
+
+    function typeWriter(){
+        if(i<text.length){
+            document.getElementById("shayari").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter,35);
+        }
+    }
+
+    typeWriter();
+};
+</script>
+
+</body>
+</html>
